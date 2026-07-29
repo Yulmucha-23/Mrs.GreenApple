@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Mrs. GREEN APPLE - 청춘과 희망을 노래하는 일본의 3인조 록 밴드."
+    />
+    <title>Mrs. GREEN APPLE</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Loading -->
+    <div id="loader" class="loader">
+      <div class="loader__logo"><span class="loader__leaf">🍏</span></div>
+      <div class="loader__bar"><span></span></div>
+    </div>
+
+    <!-- Progress -->
+    <div id="progress" class="progress"></div>
+
+    <!-- Nav -->
+    <header class="nav" id="nav">
+      <a href="#hero" class="nav__brand"><span>🍏</span> Mrs. GREEN APPLE</a>
+      <nav class="nav__links" id="navLinks">
+        <a href="#band">밴드</a><a href="#members">멤버</a
+        ><a href="#songs">대표곡</a> <a href="#timeline">연혁</a
+        ><a href="#awards">수상</a><a href="#discography">디스코</a>
+        <a href="#gallery">갤러리</a><a href="#appeal">매력</a
+        ><a href="#guestbook">방명록</a>
+      </nav>
+      <div class="nav__actions">
+        <button id="themeToggle" class="icon-btn" aria-label="다크모드">
+          <span class="icon icon--sun">☀️</span
+          ><span class="icon icon--moon">🌙</span>
+        </button>
+        <button
+          id="navToggle"
+          class="nav__toggle"
+          aria-label="메뉴"
+          aria-expanded="false"
+        >
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <!-- 1. Hero -->
+      <section id="hero" class="hero">
+        <div class="hero__blobs">
+          <span class="blob blob--1"></span><span class="blob blob--2"></span
+          ><span class="blob blob--3"></span>
+        </div>
+        <div class="hero__content">
+          <p class="hero__eyebrow reveal" data-reveal="fade-up">
+            일본의 3인조 록 밴드
+          </p>
+          <h1 class="hero__title">
+            <span data-typewriter>Mrs. GREEN APPLE</span>
+          </h1>
+          <p
+            class="hero__subtitle reveal"
+            data-reveal="fade-up"
+            data-delay="600"
+          >
+            음악으로 청춘과 희망을 노래합니다
+          </p>
+          <div class="hero__cta reveal" data-reveal="fade-up" data-delay="900">
+            <a href="#songs" class="btn btn--primary">대표곡 보기</a>
+            <a href="#band" class="btn btn--ghost">밴드 소개</a>
+          </div>
+        </div>
+        <a href="#band" class="hero__scroll" aria-label="아래로"
+          ><span class="hero__scroll-mouse"><span></span></span
+          ><span class="hero__scroll-text">SCROLL</span></a
+        >
+      </section>
+
+      <!-- 2. Band -->
+      <section id="band" class="section">
+        <div class="container">
+          <header class="section__head">
+            <span class="section__kicker reveal" data-reveal="fade-up"
+              >About</span
+            >
+            <h2
+              class="section__title reveal"
+              data-reveal="fade-up"
+              data-delay="100"
+            >
+              밴드 소개
+            </h2>
+          </header>
+          <div class="band-card reveal" data-reveal="fade-up">
+            <h3 id="bandName" class="band-card__name"></h3>
+            <p id="bandNameJp" class="band-card__name-jp"></p>
+            <dl class="band-card__grid" id="bandGrid"></dl>
+            <p id="bandIntro" class="band-card__intro"></p>
+          </div>
+          <p
+            id="bandDesc"
+            class="section__desc reveal"
+            data-reveal="fade-up"
+          ></p>
+        </div>
+      </section>
+
+      <!-- 3. Members -->
+      <section id="members" class="section section--alt">
+        <div class="container">
+          <header class="section__head">
+            <span class="section__kicker reveal" data-reveal="fade-up"
+              >Members</span
+            >
+            <h2
+              class="section__title reveal"
+              data-reveal="fade-up"
+              data-delay="100"
+            >
+              멤버 소개
+            </h2>
+            <p
+              class="section__lead reveal"
+              data-reveal="fade-up"
+              data-delay="200"
+            >
+              카드를 클릭하면 상세 정보
+            </p>
+          </header>
+          <div class="cards cards--members" id="memberCards"></div>
+        </div>
+      </section>
+
+      <!-- 4. Songs -->
+      <section id="songs" class="section">
+        <div class="container">
+          <header class="section__head">
+            <span class="section__kicker reveal" data-reveal="fade-up"
+              >Songs</span
+            >
+            <h2
+              class="section__title reveal"
+              data-reveal="fade-up"
+              data-delay="100"
+            >
+              대표곡
+            </h2>
+          </header>
+          <div class="songs__controls reveal" data-reveal="fade-up">
+            <div class="search">
+              <span class="search__icon">🔍</span
+              ><input
+                type="search"
+                id="songSearch"
+                placeholder="곡 검색"
+                aria-label="곡 검색"
+              />
+            </div>
+            <div class="chips" id="songFilters"></div>
+          </div>
+          <div class="cards cards--songs" id="songCards"></div>
+          <p class="songs__empty" id="songEmpty" hidden>결과가 없습니다.</p>
+        </div>
+      </section>
+
+      <!-- 5. Timeline -->
+      <section id="timeline" class="section section--alt">
+        <div class="container">
+          <header class="section__head">
+            <span class="section__kicker reveal" data-reveal="fade-up"
+              >History</span
+            >
+            <h2
+              class="section__title reveal"
+              data-reveal="fade-up"
+              data-delay="100"
+            >
+              활동 연혁
+            </h2>
+          </header>
+          <ol class="timeline" id="timelineList"></ol>
+        </div>
+      </section>
+
+      <!-- 6. Awards -->
+      <section id="awards" class="section">
+        <div class="container">
+          <header class="section__head">
+            <span class="section__kicker reveal" data-reveal="fade-up"
+              >Awards</span
+            >
+            <h2
+              class="section__title reveal"
+              data-reveal="fade-up"
+              data-delay="100"
+            >
+              수상 내역
+            </h2>
+          </header>
+          <div class="cards cards--awards" id="awardCards"></div>
+        </div>
+      </section>
+
+      <!-- 7. Discography -->
+      <section id="discography" class="section section--alt">
+        <div class="container">
+          <header class="section__head">
+            <span class="section__kicker reveal" data-reveal="fade-up"
+              >Discography</span
+            >
+            <h2
+              class="section__title reveal"
+              data-reveal="fade-up"
+              data-delay="100"
+            >
+              디스코그래피
+            </h2>
+            <p
+              class="section__lead reveal"
+              data-reveal="fade-up"
+              data-delay="200"
+            >
+              앨범 클릭 시 상세
+            </p>
+          </header>
+          <div class="slider" id="albumSlider">
+            <button class="slider__btn slider__btn--prev" aria-label="이전">
+              ‹
+            </button>
+            <div class="slider__track" id="albumTrack"></div>
+            <button class="slider__btn slider__btn--next" aria-label="다음">
+              ›
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. Gallery -->
+      <section id="gallery" class="section">
+        <div class="container">
+          <header class="section__head">
+            <span class="section__kicker reveal" data-reveal="fade-up"
+              >Gallery</span
+            >
+            <h2
+              class="section__title reveal"
+              data-reveal="fade-up"
+              data-delay="100"
+            >
+              갤러리
+            </h2>
+          </header>
+          <div
+            class="chips reveal"
+            data-reveal="fade-up"
+            id="galleryFilters"
+          ></div>
+          <div class="masonry" id="galleryGrid"></div>
+        </div>
+      </section>
+
+      <!-- 9. Appeal -->
+      <section id="appeal" class="section section--alt">
+        <div class="container">
+          <header class="section__head">
+            <span class="section__kicker reveal" data-reveal="fade-up"
+              >Why?</span
+            >
+            <h2
+              class="section__title reveal"
+              data-reveal="fade-up"
+              data-delay="100"
+            >
+              매력
+            </h2>
+          </header>
+          <div class="cards cards--appeals" id="appealCards"></div>
+        </div>
+      </section>
+
+      <!-- 10. Guestbook -->
+      <section id="guestbook" class="section section--alt">
+        <div class="container">
+          <header class="section__head">
+            <span class="section__kicker reveal" data-reveal="fade-up"
+              >Guestbook</span
+            >
+            <h2
+              class="section__title reveal"
+              data-reveal="fade-up"
+              data-delay="100"
+            >
+              방명록
+            </h2>
+            <p
+              class="section__lead reveal"
+              data-reveal="fade-up"
+              data-delay="200"
+            >
+              방문 흔적을 남겨주세요
+            </p>
+          </header>
+          <form
+            id="guestbookForm"
+            class="guestbook__form reveal"
+            data-reveal="fade-up"
+          >
+            <input
+              type="text"
+              id="gbName"
+              class="guestbook__input"
+              placeholder="이름"
+              maxlength="50"
+              required
+            />
+            <textarea
+              id="gbMessage"
+              class="guestbook__input guestbook__textarea"
+              placeholder="메시지를 남겨주세요 (최대 1000자)"
+              maxlength="1000"
+              required
+            ></textarea>
+            <input
+              type="password"
+              id="gbPassword"
+              class="guestbook__input"
+              placeholder="비밀번호 (삭제 시 필요)"
+              maxlength="20"
+              required
+            />
+            <button type="submit" class="btn btn--primary">남기기</button>
+          </form>
+          <div id="guestbookList" class="guestbook__list"></div>
+          <p id="gbEmpty" class="songs__empty" hidden>
+            아직 글이 없습니다. 첫 글을 남겨보세요!
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <!-- 10. Footer -->
+    <footer class="footer">
+      <div class="container footer__inner">
+        <div class="footer__brand">
+          <span>🍏</span>
+          <div>
+            <p class="footer__name">Mrs. GREEN APPLE</p>
+            <p class="footer__tagline">음악으로 청춘과 희망을</p>
+          </div>
+        </div>
+        <nav class="footer__socials" id="footerSocials"></nav>
+        <p class="footer__copy">
+          © <span id="year"></span> Mrs. GREEN APPLE Promo.
+        </p>
+      </div>
+    </footer>
+
+    <button id="backTop" class="back-top" aria-label="맨 위로">↑</button>
+
+    <!-- Modal -->
+    <div
+      id="modal"
+      class="modal"
+      aria-hidden="true"
+      role="dialog"
+      aria-modal="true"
+    >
+      <div class="modal__backdrop" data-close></div>
+      <div class="modal__panel">
+        <button class="modal__close" data-close aria-label="닫기">×</button>
+        <div id="modalBody"></div>
+      </div>
+    </div>
+
+    <div class="bounce-badge" aria-hidden="true">🍏</div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="data.js"></script>
+    <script src="main.js"></script>
+  </body>
+</html>
